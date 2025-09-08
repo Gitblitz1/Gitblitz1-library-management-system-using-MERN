@@ -1,21 +1,27 @@
-// auto-generated Firebase web config
-import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getAnalytics } from 'firebase/analytics';
+// fb/config.js
+import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getAnalytics } from "firebase/analytics";
 
+// Firebase config from environment variables
 const firebaseConfig = {
-  apiKey: "AIzaSyDQfRFQ88yYEsG8cwb6V9tTOiEDZukYut8",
-  authDomain: "library-management-syste-92751.firebaseapp.com",
-  projectId: "library-management-syste-92751",
-  storageBucket: "library-management-syste-92751.firebasestorage.app",
-  messagingSenderId: "717807362297",
-  appId: "1:717807362297:web:e8c79a6b25553f20c24228",
-  measurementId: "G-KW1EGYNFR9"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
+
+// Optional analytics (only works in browser with measurement ID)
 let analytics;
-try { analytics = getAnalytics(app); } catch (_) {}
+try {
+  analytics = getAnalytics(app);
+} catch (_) { }
 
 export const auth = getAuth(app);
 export default app;
